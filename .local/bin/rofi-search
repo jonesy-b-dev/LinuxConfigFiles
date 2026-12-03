@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+
+declare -A ENGINES=(
+	# Search engines
+	[g]="https://www.google.com/search?q="				# Google
+	[d]="http://localhost:4444/search?q="				# Degoog
+	[s]="http://localhost:8080/search?q="				# Searxng
+	[b]="https://search.brave.com/search?q="			# Brave
+
+	# Other
+	[m]="https://www.google.com/maps/search/"			# Google maps
+	[y]="https://www.youtube.com/results?search_query="	# YouTube
+	[aw]="https://wiki.archlinux.org/index.php?search="	# Arch wiki
+	[aur]="https://aur.archlinux.org/packages?K="		# Arch Packages
+)
+
+INPUT="$1"
+
+# No argument: rofi is asking for the entry list
+[ -z "$INPUT" ] && exit 0
+
+KEY="${INPUT%% *}"
+QUERY="${INPUT#* }"
+
+if [[ -n "${ENGINES[$KEY]}" && "$INPUT" == *" "* ]]
+then
+  BASE="${ENGINES[$KEY]}"
+else
+  BASE="${ENGINES[g]}"
+  QUERY="$INPUT"
+fi
+
+ENCODED="$(python -c 'import sys,urllib.parse;print(urllib.parse.quote_plus(sys.argv[1]))' "$QUERY")"
+
+setsid -f xdg-open "$BASE$ENCODED" >/dev/null 2>&1

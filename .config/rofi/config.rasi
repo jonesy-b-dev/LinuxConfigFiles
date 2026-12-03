@@ -1,8 +1,9 @@
 @theme "~/.config/rofi/jonesy.rasi"
 configuration
 {
-    modi: "combi,calc";
+    modi: "combi,calc,web:/home/jonesy/.local/bin/rofi-search";
     combi-modes: "drun,window,run";
     show-icons: true;
     terminal: "foot";
 }
+
