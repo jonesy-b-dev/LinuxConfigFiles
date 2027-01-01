@@ -1,5 +1,5 @@
 [Default Applications]
-# Images → Ristretto
+# Media → Ristretto / VLC
 image/png=org.xfce.ristretto.desktop
 image/jpeg=org.xfce.ristretto.desktop
 image/gif=org.xfce.ristretto.desktop
@@ -7,6 +7,7 @@ image/webp=org.xfce.ristretto.desktop
 image/bmp=org.xfce.ristretto.desktop
 image/tiff=org.xfce.ristretto.desktop
 image/svg+xml=org.xfce.ristretto.desktop
+video/mp4=vlc.desktop
 
 # Programming / Code → Neovim
 text/plain=nvim.desktop
